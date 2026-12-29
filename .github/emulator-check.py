@@ -20,6 +20,7 @@ def words(n): return n.get("text") or n.get("content-desc") or ""
 
 def shot(name):
     with open(f"{OUT}/{name}.png", "wb") as f: f.write(adb("exec-out", "screencap", "-p"))
+    if name >= "9" or name[:2] in ("10", "11"): subprocess.run(f"convert {OUT}/{name}.png -resize 400x -quality 60 /tmp/s.jpg && echo SHOT {name} $(base64 -w0 /tmp/s.jpg)", shell=True)  # TEMPORARY
     print(name, [words(n) for n in nodes() if words(n)], flush=True)
 def fail(why):
     shot("failed"); print(adb("logcat", "-d", "-t", "400").decode(errors="replace")); sys.exit("FAILED: " + why)
@@ -71,6 +72,18 @@ tap("Hold to stop", hold=True); find("From a file to the table"); alive()  # no 
 
 # A board file.
 shell(f"am start -W -S -n {PKG}/com.leykin.cardscan.MainActivity"); tap("^Open a board file$"); tap("^sample-boards"); find("Board 1"); shot("8-boards"); alive()
+tap("^1$"); tap("^Show the hands$"); find("West"); shot("9-hands"); alive()
+
+# Long suits, also with the largest text. HandsFitTest checks that no card is cut off; these pictures are for looking at.
+with open("/tmp/long-suits.pbn", "w") as f:
+    f.write('[Board "1"]\n[Dealer "N"]\n[Vulnerable "None"]\n[Deal "N:AKQJT98765432... .AKQJT98765432.. ..AKQJT98765432. ...AKQJT98765432"]\n\n'
+            '[Board "2"]\n[Dealer "N"]\n[Vulnerable "None"]\n[Deal "N:432.5432.65432.2 AKQJT98...AKQJT9 765.A6.AKQ.87543 .KQJT987.JT987.6"]\n')
+adb("push", "/tmp/long-suits.pbn", "/sdcard/Download/")
+shell(f"am start -W -S -n {PKG}/com.leykin.cardscan.MainActivity"); tap("^Open a board file$"); tap("^long-suits"); find("Board 1")
+for board in "12":
+    tap(f"^{board}$"); tap("^Show the hands$"); find("West"); shot(f"10-long-suits-{board}")
+    shell("settings put system font_scale 2.0"); time.sleep(3); find("West"); shot(f"11-long-suits-{board}-large-text")
+    shell("settings put system font_scale 1.0"); time.sleep(3); find("West"); back()
 
 log = adb("logcat", "-d").decode(errors="replace")
 bad = [l for l in log.splitlines() if re.search(r"FATAL EXCEPTION|UnsatisfiedLinkError|NoSuchMethodError|NoClassDefFoundError|JNI DETECTED ERROR|ANR in " + PKG, l)]
