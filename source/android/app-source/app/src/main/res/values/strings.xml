@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">Bridge Scan and Deal</string>
+    <!-- Public addresses that Settings opens in the browser. -->
+    <string name="source_url" translatable="false">https://github.com/githubbar/bridge-scan-and-deal</string>
+    <string name="privacy_url" translatable="false">https://githubbar.github.io/bridge-scan-and-deal/privacy-policy.html</string>
 </resources>

@@ -11,9 +11,12 @@ Claude's help. They are covered by `LICENSE` like the rest.
 
 | Library | License | Fits GPL version 3 |
 |---|---|---|
-| OpenCV 4.9.0 | Apache 2.0 | Yes |
+| OpenCV 4.12.0 | Apache 2.0 | Yes |
 | ONNX Runtime 1.22.0 | MIT | Yes |
 | AndroidX (CameraX, Activity, Core) and Kotlin | Apache 2.0 | Yes |
+
+The app shows these licenses in full under Settings, Licenses (`source/android/app-source/app/src/main/assets/licenses`).
+Update those files when a library version changes.
 
 Used only for tests, and not part of the app: JUnit 4 (EPL 1.0), Robolectric (MIT), OpenPnP's OpenCV build (BSD).
 

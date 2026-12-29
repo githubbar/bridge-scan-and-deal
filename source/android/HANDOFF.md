@@ -129,7 +129,7 @@ or random deal, and grows as fans are read.
 
 ## 6. Build and test
 
-JDK 17 or later, Android SDK 35, build-tools 35.0.0. Gradle wrapper 8.14.9, AGP 8.13.2, Kotlin 2.1.21.
+JDK 17 or later, Android SDK 36. Gradle wrapper 8.14.9, AGP 8.13.2, Kotlin 2.1.21.
 
 ```
 cd app-source

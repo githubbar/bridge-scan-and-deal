@@ -34,7 +34,7 @@ GitHub builds the Android project and runs its unit tests on every change (`.git
 
 ## Build the Android app
 
-Needs JDK 17 or later and Android SDK 35.
+Needs JDK 17 or later and Android SDK 36.
 
 ```
 cd source/android/app-source
@@ -42,8 +42,7 @@ cd source/android/app-source
 ./gradlew testDebugUnitTest --tests '*LogicTest' --tests '*BoardFileTest' --tests '*LibraryTest'
 ```
 
-For a release build, put `storeFile`, `storePassword`, `keyAlias` and `keyPassword` into `keystore.properties` in that folder.
-Git ignores that file.
+For a signed release build, see [`docs/signing-a-release.md`](docs/signing-a-release.md). The release key stays with the owner.
 
 ## Not in this repository
 
