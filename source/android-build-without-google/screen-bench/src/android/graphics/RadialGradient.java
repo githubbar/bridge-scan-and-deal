@@ -1,0 +1,3 @@
+package android.graphics;
+import java.util.*;
+public class RadialGradient extends Shader { public RadialGradient(float x,float y,float r,int[] c,float[] s,TileMode t){ java.awt.Color[] k=new java.awt.Color[c.length]; for(int i=0;i<k.length;i++) k[i]=new java.awt.Color(c[i],true); p=new java.awt.RadialGradientPaint(x,y,r,s,k); } }

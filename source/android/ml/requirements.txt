@@ -1,0 +1,8 @@
+torch
+numpy
+opencv-python-headless
+onnx
+onnxscript
+onnxruntime
+scikit-image
+scikit-learn

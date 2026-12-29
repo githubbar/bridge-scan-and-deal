@@ -1,0 +1,4 @@
+package android.app;
+import java.util.*;
+public class Activity extends android.content.Context { public android.view.View content; public android.content.Intent in=new android.content.Intent(); public boolean fin; android.view.Window w=new android.view.Window(); public android.view.Window getWindow(){return w;} public void setContentView(android.view.View v){content=v;} public android.content.Intent getIntent(){return in;} public void setIntent(android.content.Intent i){in=i;} public void finish(){fin=true;} public boolean isFinishing(){return fin;} public boolean isDestroyed(){return false;} public final void runOnUiThread(Runnable r){r.run();} public void setVolumeControlStream(int s){}
+ protected void onCreate(android.os.Bundle b){} protected void onNewIntent(android.content.Intent i){} protected void onResume(){} protected void onStop(){} protected void onRestart(){} protected void onDestroy(){} }

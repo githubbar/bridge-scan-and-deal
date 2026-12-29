@@ -1,0 +1,5 @@
+// Serves the app at / and the simulated camera pictures at /sim. usage: node serve.mjs PORT [APPDIR]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', wasm: 'application/wasm', png: 'image/png', jpg: 'image/jpeg', json: 'application/json', webmanifest: 'application/manifest+json' }, A = process.argv[3] ?? new URL('../app', import.meta.url).pathname;
+http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const f = u === '/fakecam.js' ? new URL('fakecam.js', import.meta.url).pathname : u.startsWith('/sim/') ? '/tmp' + u : path.join(A, path.normalize(u));
+  fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': T[f.split('.').pop()] ?? 'application/octet-stream' }); r.end(process.env.SIM && u === '/index.html' ? String(d).replace('<script', '<script src="/fakecam.js"></script><script') : d); } }); }).listen(+process.argv[2]);

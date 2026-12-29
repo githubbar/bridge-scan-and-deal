@@ -1,0 +1,1 @@
+O=$1; S=$2; /home/claude/ext/k21/kotlinc/bin/kotlinc $S -Xjdk-release=1.8 -no-stdlib -jvm-target 1.8 -Xlambdas=class -Xsam-conversions=class -Xstring-concat=inline -Xskip-metadata-version-check -cp /home/claude/ext/k21/kotlinc/lib/kotlin-stdlib.jar:/tmp/cs/android-patched.jar:/tmp/cs/libs.jar -d $O 2>&1

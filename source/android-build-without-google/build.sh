@@ -1,0 +1,2 @@
+# usage: build.sh SRC OUTDIR ; compile app code -> dex
+S=$1; O=$2; mkdir -p $O; bash /tmp/cs/comp.sh $O/app.jar $S | grep -E 'error' ; mkdir -p $O/cls && (cd $O/cls && unzip -qo ../app.jar 'com/*'); dalvik-exchange --dex --min-sdk-version=26 --output=$O/classes3.dex $O/cls 2>&1 | grep -v Picked; echo "classes $(dexdump $O/classes3.dex | grep -c 'Class descriptor') custom $(dexdump -d $O/classes3.dex | grep -c 'invoke-custom\|invoke-polymorphic')"

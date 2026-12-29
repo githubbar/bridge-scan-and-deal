@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.camera.front" android:required="true" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="false"
+        android:theme="@style/AppTheme">
+        <activity android:name="com.leykin.cardscan.MainActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- board files tapped in a file manager or mail, or shared from another app -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/x-pbn" />
+                <data android:scheme="content" android:mimeType="application/vnd.pbn" />
+                <data android:scheme="content" android:mimeType="application/x-lin" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+                <data android:scheme="content" android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-pbn" />
+                <data android:mimeType="application/vnd.pbn" />
+                <data android:mimeType="application/x-lin" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.leykin.cardscan.LiveActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.leykin.cardscan.BoardsActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.leykin.cardscan.FanActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.leykin.cardscan.HandsActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.leykin.cardscan.SettingsActivity" android:screenOrientation="portrait" />
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_files" />
+        </provider>
+    </application>
+</manifest>

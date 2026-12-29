@@ -1,0 +1,3 @@
+exam: logged 51, truth 52, wrong cards [], missed ['QS'], same order False
+  differences [('delete', ['QS'], [])]
+  flagged unsure {}

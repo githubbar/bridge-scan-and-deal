@@ -1,0 +1,19 @@
+% PBN 2.1
+% Three random practice boards
+[Event "Practice"]
+[Board "1"]
+[Dealer "N"]
+[Vulnerable "None"]
+[Deal "N:6532.K974.T9.942 KJ.QJ65.86.AJ765 AQ9.T.AQJ5432.KT T874.A832.K7.Q83"]
+
+[Event "Practice"]
+[Board "2"]
+[Dealer "E"]
+[Vulnerable "NS"]
+[Deal "N:K92.KQ65.AJ5.QT2 AJ843.8743.42.A6 T75.J92.QT76.754 Q6.AT.K983.KJ983"]
+
+[Event "Practice"]
+[Board "3"]
+[Dealer "S"]
+[Vulnerable "EW"]
+[Deal "N:Q95.A954.64.K853 AJ4.72.Q952.QJT4 863.J86.AKJ8.A97 KT72.KQT3.T73.62"]

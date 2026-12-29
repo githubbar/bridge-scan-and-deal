@@ -1,0 +1,3 @@
+package android.text;
+import java.util.*;
+public class SpannableStringBuilder implements Editable, Spanned { StringBuilder b=new StringBuilder(); public List<Object[]> s=new ArrayList<>(); public SpannableStringBuilder(){} public SpannableStringBuilder(CharSequence c){b.append(c);} public void setSpan(Object o,int a,int e,int f){s.add(new Object[]{o,a,e});} public SpannableStringBuilder append(CharSequence c){b.append(c);return this;} public SpannableStringBuilder append(char c){b.append(c);return this;} public int length(){return b.length();} public char charAt(int i){return b.charAt(i);} public CharSequence subSequence(int a,int e){return b.subSequence(a,e);} public String toString(){return b.toString();} }

@@ -1,0 +1,3 @@
+package android.util;
+import java.util.*;
+public class DisplayMetrics { public float density=2.625f; }

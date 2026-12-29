@@ -9,7 +9,7 @@ Claude's help. They are covered by `LICENSE` like the rest.
 
 ## Libraries the Android app downloads when it is built
 
-| Library | Licence | Fits GPL version 3 |
+| Library | License | Fits GPL version 3 |
 |---|---|---|
 | OpenCV 4.9.0 | Apache 2.0 | Yes |
 | ONNX Runtime 1.22.0 | MIT | Yes |
@@ -21,7 +21,7 @@ Used only for tests, and not part of the app: JUnit 4 (EPL 1.0), Robolectric (MI
 
 None of this art is in this repository or in the app. `source/android/ml/fetch_decks.sh` downloads most of it.
 
-| Art | Licence |
+| Art | License |
 |---|---|
 | notpeter/vector-playing-cards | Public domain, or WTFPL |
 | htdebeer/SVG-cards | LGPL 2.1 (can be combined with GPL version 3) |

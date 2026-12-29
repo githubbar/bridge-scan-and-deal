@@ -1,0 +1,5 @@
+package android.content;
+import java.util.*;
+public class Intent { public static final String ACTION_VIEW="v",ACTION_SEND="s",EXTRA_STREAM="st",EXTRA_TEXT="tx",EXTRA_SUBJECT="su"; public Class<?> k; public Map<String,Object> x=new HashMap<>(); public String a; android.net.Uri d; public Intent(){} public Intent(String a){this.a=a;} public Intent(Context c,Class<?> k){this.k=k;}
+ public Intent putExtra(String n,String v){x.put(n,v);return this;} public Intent putExtra(String n,int v){x.put(n,v);return this;} public Intent putExtra(String n,android.os.Parcelable v){x.put(n,v);return this;} public String getStringExtra(String n){return (String)x.get(n);} public int getIntExtra(String n,int d){return (Integer)x.getOrDefault(n,d);} public android.os.Parcelable getParcelableExtra(String n){return null;}
+ public String getAction(){return a;} public android.net.Uri getData(){return d;} public Intent setType(String t){return this;} public Intent addFlags(int f){return this;} public void setClipData(ClipData c){} public static Intent createChooser(Intent i,CharSequence t){return i;} public String toString(){return (k==null?a:k.getSimpleName())+x;} }

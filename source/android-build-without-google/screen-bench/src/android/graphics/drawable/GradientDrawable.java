@@ -1,0 +1,3 @@
+package android.graphics.drawable;
+import java.util.*;
+public class GradientDrawable extends Drawable { int f,l,w; float r; public void setColor(int c){f=c;} public void setCornerRadius(float r){this.r=r;} public void setStroke(int w,int c){this.w=w;l=c;} public void draw(android.graphics.Canvas c){ android.graphics.Paint p=new android.graphics.Paint(); float R=Math.min(r,Math.min(b.width(),b.height())/2f); p.setColor(f); if(f!=0) c.drawRoundRect(b.left,b.top,b.right,b.bottom,R,R,p); if(w>0){ p.setColor(l); p.setStyle(android.graphics.Paint.Style.STROKE); p.setStrokeWidth(w); float h=w/2f; c.drawRoundRect(b.left+h,b.top+h,b.right-h,b.bottom-h,R,R,p);} } }
