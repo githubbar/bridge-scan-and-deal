@@ -21,7 +21,6 @@ def words(n): return n.get("text") or n.get("content-desc") or ""
 def shot(name):
     with open(f"{OUT}/{name}.png", "wb") as f: f.write(adb("exec-out", "screencap", "-p"))
     print(name, [words(n) for n in nodes() if words(n)], flush=True)
-    subprocess.run(f"convert {OUT}/{name}.png -resize 300x -quality 60 /tmp/s.jpg && echo SHOT {name} $(base64 -w0 /tmp/s.jpg)", shell=True)  # TEMPORARY
 def fail(why):
     shot("failed"); print(adb("logcat", "-d", "-t", "400").decode(errors="replace")); sys.exit("FAILED: " + why)
 def alive():
