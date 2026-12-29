@@ -97,9 +97,9 @@ fun Activity.topBar(title: String, color: Int = Look.INK, more: Pair<String, () 
         gravity = Gravity.CENTER; contentDescription = words; minWidth = dp(48); minHeight = dp(48)
         background = pressable(rounded(Color.TRANSPARENT, 24), Color.argb(50, 128, 128, 128)); setOnClickListener { act() }
     }
-    addView(flat("‹", 32f, "Back") { finish() }, LinearLayout.LayoutParams(dp(48), dp(48)).apply { leftMargin = -dp(16) })
+    addView(flat("‹", 32f, "Back") { finish() }, LinearLayout.LayoutParams(dp(48), WRAP_CONTENT).apply { leftMargin = -dp(16) })
     addView(text(title, 22f, color, true).apply { maxLines = 2 }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-    if (more != null) addView(flat(more.first, 16f, more.first, more.second).apply { setPadding(dp(12), 0, dp(12), 0) }, LinearLayout.LayoutParams(WRAP_CONTENT, dp(48)))
+    if (more != null) addView(flat(more.first, 16f, more.first, more.second).apply { setPadding(dp(12), 0, dp(12), 0) }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
 }
 
 /** "♠♥♦♣" in their colors. */

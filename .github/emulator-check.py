@@ -20,7 +20,6 @@ def words(n): return n.get("text") or n.get("content-desc") or ""
 
 def shot(name):
     with open(f"{OUT}/{name}.png", "wb") as f: f.write(adb("exec-out", "screencap", "-p"))
-    if name >= "9" or name[:2] in ("10", "11"): subprocess.run(f"convert {OUT}/{name}.png -resize 400x -quality 60 /tmp/s.jpg && echo SHOT {name} $(base64 -w0 /tmp/s.jpg)", shell=True)  # TEMPORARY
     print(name, [words(n) for n in nodes() if words(n)], flush=True)
 def fail(why):
     shot("failed"); print(adb("logcat", "-d", "-t", "400").decode(errors="replace")); sys.exit("FAILED: " + why)
