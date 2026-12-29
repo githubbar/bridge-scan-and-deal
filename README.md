@@ -19,8 +19,8 @@ The message about models on the "Deal a pack" screen came from the drawing tool,
 | Android 1.0 | **Not yet** | 25 unit tests; both directions with simulated readings |
 | iPhone 1.0 | **Not yet** | 20 unit tests; the whole app in Chrome and WebKit with simulated camera pictures |
 
-The Gradle project has not been built since the 1.0 changes. The 1.0 APK was made another way
-(`source/android-build-without-google/README.md`).
+GitHub builds the Android project and runs its unit tests on every change (`.github/workflows/android.yml`). The 1.0 APK was made another way
+(`source/android-build-without-google/README.md`). The APKs that GitHub builds are only checks: they are not signed with the release key.
 
 ## Folders
 
