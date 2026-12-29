@@ -59,16 +59,16 @@ find("From a file to the table"); shot("1-home")
 
 # Card reading with any pack: ONNX Runtime reads the emulator's camera picture for a few seconds.
 tap("^Deal a pack$"); tap("^Start$"); find("Pass the first card"); time.sleep(8); alive(); shot("2-deal-a-pack")
-tap("Hold to stop", hold=True); back()
+tap("Hold to stop", hold=True); find("From a file to the table"); alive()  # no card was read, so stopping goes home
 tap("^Scan hands$"); tap("^Start$"); time.sleep(8); alive(); shot("3-scan-hands")
-tap("Hold to stop", hold=True); back()
+tap("Hold to stop", hold=True); find("From a file to the table"); alive()  # no card was read, so stopping goes home
 
 # The same with the Bridge2Math pack, which also uses OpenCV.
 find("From a file to the table"); tap("^Settings$", scroll=True); shot("4-settings"); tap("^Any pack$"); find("^Bridge2Math$")
 tap("^Licenses$", scroll=True); shot("5-licenses"); tap("^ONNX Runtime$"); find("Microsoft"); shot("6-license-text"); back()
 find("Privacy policy|Licenses", scroll=True); back()
 tap("^Try reading cards$", scroll=True); tap("^Start$"); find("Pass the first card"); time.sleep(8); alive(); shot("7-bridge2math")
-tap("Hold to stop", hold=True); back()
+tap("Hold to stop", hold=True); find("From a file to the table"); alive()  # no card was read, so stopping goes home
 
 # A board file.
 shell(f"am start -W -S -n {PKG}/com.leykin.cardscan.MainActivity"); tap("^Open a board file$"); tap("^sample-boards"); find("Board 1"); shot("8-boards"); alive()
