@@ -1,0 +1,20 @@
+# Signing keys and passwords
+*.keystore
+*.jks
+*.p12
+keystore.properties
+
+# Recordings and pictures made from them (they show the owner's home)
+source/android/ml/recordings/
+source/android/app-source/app/src/test/resources/frames/
+*.mp4
+
+# Installers and build output
+*.apk
+*.aab
+build/
+.gradle/
+.idea/
+local.properties
+node_modules/
+__pycache__/
