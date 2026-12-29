@@ -167,7 +167,7 @@ class LiveActivity : ComponentActivity() {
             setAutoSizeTextTypeUniformWithConfiguration(24, 120, 2, android.util.TypedValue.COMPLEX_UNIT_SP)
         }
         detail = text("", 19f).apply { gravity = Gravity.CENTER }
-        recent = text("", 17f, Look.SOFT).apply { gravity = Gravity.CENTER; maxLines = 2 }
+        recent = text("", 17f, Look.SOFT).apply { gravity = Gravity.CENTER; maxLines = if (isDeal) 2 else 5 }
         farArrow = ArrowView(this, Direction.ACROSS, Direction.LEFT, Direction.RIGHT)
         nearArrow = ArrowView(this, Direction.YOU)
         val col = column()

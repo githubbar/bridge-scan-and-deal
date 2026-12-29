@@ -68,7 +68,7 @@ jobs:
           cache: gradle
       - name: Build for the emulator
         working-directory: source/android/app-source
-        run: ./gradlew assembleRelease -Pemulator
+        run: ./gradlew assembleRelease assembleDebug assembleDebugAndroidTest -Pemulator
       - name: Make room for the emulator's 7 GB disk
         run: sudo rm -rf /usr/share/dotnet /opt/ghc "$ANDROID_HOME/ndk" && df -h /
       - name: Allow the emulator to use the processor's virtualization
@@ -83,7 +83,9 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-front emulated -camera-back emulated
-          script: python3 .github/emulator-check.py source/android/app-source/app/build/outputs/apk/release/app-release.apk
+          script: |
+            python3 .github/emulator-check.py source/android/app-source/app/build/outputs/apk/release/app-release.apk
+            cd source/android/app-source && ./gradlew connectedDebugAndroidTest -Pemulator -Pandroid.testInstrumentationRunnerArguments.class=com.leykin.cardscan.HandsFitTest
       - uses: actions/upload-artifact@v7
         if: always()
         with:

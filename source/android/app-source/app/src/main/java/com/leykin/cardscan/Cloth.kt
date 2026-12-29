@@ -13,14 +13,19 @@ import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.text.Layout
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.text.style.LeadingMarginSpan
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
+import android.widget.TextView
 import java.util.Random
+import kotlin.math.ceil
 
 /** Green card-table cloth: a fine weave, a little lighter in the middle where the lamp would be. */
 class Cloth : Drawable() {
@@ -80,21 +85,44 @@ class Compass(context: Context, private val dealer: Seat?, private val vulnerabl
     }
 }
 
+/**
+ * One suit of a hand. The text shrinks a little to stay on one line. A suit that is still too long goes on below its first card,
+ * so every card shows, whatever the length of the suit and the phone's text size.
+ */
+class SuitLine(context: Context, suit: Suit, ranks: String) : TextView(context) {
+    private val start = suit.symbol + "\u00A0\u00A0"    // spaces that never break, so the symbol keeps its first card beside it
+
+    init {
+        setTextColor(Look.INK); includeFontPadding = false; gravity = Gravity.CENTER_VERTICAL
+        text = SpannableStringBuilder(start).append(if (ranks.isEmpty()) "–" else ranks.map { if (it == 'T') "10" else "$it" }.joinToString(" ")).apply {
+            setSpan(ForegroundColorSpan(Look.suit(suit)), 0, suit.symbol.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(object : LeadingMarginSpan {
+                override fun getLeadingMargin(first: Boolean) = if (first) 0 else ceil(paint.measureText(start)).toInt()
+                override fun drawLeadingMargin(c: Canvas, p: Paint, x: Int, dir: Int, top: Int, base: Int, bottom: Int, t: CharSequence, from: Int, to: Int, first: Boolean, l: Layout?) {}
+            }, 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }
+
+    override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+        val room = MeasureSpec.getSize(widthSpec) - paddingLeft - paddingRight
+        val size = (LARGE downTo SMALL).firstOrNull { setTextSize(TypedValue.COMPLEX_UNIT_SP, it.toFloat()); ceil(Layout.getDesiredWidth(text, paint)) <= room } ?: SMALL
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, size.toFloat())
+        super.onMeasure(widthSpec, heightSpec)
+    }
+
+    private companion object { const val LARGE = 20; const val SMALL = 14 }
+}
+
 /** One hand on a cream card. */
 fun Activity.handPanel(name: String, hand: Map<Suit, String>, note: String): LinearLayout = column().apply {
     background = rounded(Look.CREAM, 12); setPadding(dp(11), dp(9), dp(9), dp(11))
-    addView(LinearLayout(context).apply {
+    val title = text(name, 15f, Look.INK, true); val more = text(note, 12f, Look.SOFT)
+    if (resources.configuration.fontScale > 1.15f) { addView(title, full()); addView(more, full()) }    // side by side they would not fit
+    else addView(LinearLayout(context).apply {
         gravity = Gravity.CENTER_VERTICAL
-        addView(text(name, 15f, Look.INK, true), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)); addView(text(note, 12f, Look.SOFT))
+        addView(title, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)); addView(more)
     }, full())
-    for ((suit, ranks) in hand) {
-        val line = SpannableStringBuilder(suit.symbol)
-        line.setSpan(ForegroundColorSpan(Look.suit(suit)), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        line.append("  ").append(if (ranks.isEmpty()) "–" else ranks.map { if (it == 'T') "10" else "$it" }.joinToString(" "))
-        addView(text(line, 20f).apply {
-            setSingleLine(); setAutoSizeTextTypeUniformWithConfiguration(10, 20, 1, android.util.TypedValue.COMPLEX_UNIT_SP); gravity = Gravity.CENTER_VERTICAL
-        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(31)))
-    }
+    for ((suit, ranks) in hand) addView(SuitLine(context, suit, ranks).apply { minHeight = dp(31) }, full())
 }
 
 /** The usual bridge diagram: North on top, West and East at the sides, South below. */

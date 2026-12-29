@@ -8,11 +8,11 @@ android {
         applicationId = "com.leykin.bridgescan"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
+        versionCode = 12
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // 64-bit phones only. -Pemulator makes a build for the emulator on a PC, signed with a throwaway key.
         ndk { abiFilters += if (project.hasProperty("emulator")) "x86_64" else "arm64-v8a" }
-        versionName = "1.1"
+        versionName = "1.1.1"
     }
     // Release key: keep it out of the project. Put storeFile, storePassword, keyAlias and keyPassword into keystore.properties.
     val key = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f -> Properties().apply { f.inputStream().use(::load) } }
