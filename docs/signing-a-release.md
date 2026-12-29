@@ -9,7 +9,7 @@ Versions from 1.1 on are signed with a key made on 29 December 2026. The key tha
 The public fingerprint (SHA-256) of the new key is:
 
 ```
-FINGERPRINT
+27:2C:4B:0B:02:95:DF:DB:50:FB:51:8E:07:13:26:1A:C5:2E:5C:BB:23:EA:A4:FF:1C:39:32:14:71:EF:AF:82
 ```
 
 A phone accepts an update only from the same key, so every later version needs this one. To check a key file on Windows, open PowerShell and
