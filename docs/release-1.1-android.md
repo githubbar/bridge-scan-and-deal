@@ -18,7 +18,7 @@ Made 29 December 2026 for Google Play.
 ## What was tested
 - On GitHub: the unit tests, and every main screen of the release build on an Android 16 emulator, with no cards in view.
 - On a PC: the old and new OpenCV gave identical card cut-outs for 60 made-up pictures.
-- On a phone: the owner installed the signed APK on 29 December 2026 and reports that it works. Which phone and which features were tried is not recorded.
+- On a phone: the owner installed the signed APK on 29 December 2026 and tried it on a OnePlus 13. Reading fanned hands and dealing both worked. No accuracy was measured, and dealing boards from a file was not mentioned.
 
 ## Worth trying on each phone
 - Read cards with "Try reading cards", 15 to 20 cm above the phone, with both settings of "Your pack".
