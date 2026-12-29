@@ -2,12 +2,10 @@
 
 The app's own code is under the GNU General Public License, version 3 (see `LICENSE`).
 
-## BridgeCardReader: licence to be confirmed
+## BridgeCardReader
 
-`source/card-reader`, and the code and models taken from it (`org.bridgecards.recognizer` and `corner_*.onnx` in the Android app;
-`cardnet.c`, `cardnet.wasm` and `corner_*.bin` in the iPhone app; the starting weights of the `fan_*` models), came without a licence file.
-`source/android/HANDOFF.md`, section 8, says it was made by Claude for the owner of this project, not by a third party.
-Until the owner confirms that, do not treat these parts as covered by `LICENSE`.
+`source/card-reader`, and the code and models taken from it, are not third-party work: they were made for this project's owner with
+Claude's help. They are covered by `LICENSE` like the rest.
 
 ## Libraries the Android app downloads when it is built
 
