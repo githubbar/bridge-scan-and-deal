@@ -11,12 +11,13 @@ Everything runs on the phone. No picture is sent or kept.
 
 The message about models on the "Deal a pack" screen came from the drawing tool, not the app.
 
-## Status: version 1.0
+## Status
 
 | | Tested on a phone | Tested on a PC |
 |---|---|---|
 | Card reading (test versions 0.7 and 0.8) | Pixel 9: 134 cards at 15-20 cm, none missed or wrong. About half missed at 10 cm. Fans worked. | Yes |
 | Android 1.0 | **Not yet** | 25 unit tests; both directions with simulated readings |
+| Android 1.1 (for Google Play) | **Not yet** | The same unit tests. The release build opens every main screen on an Android 16 emulator, with no cards in view |
 | iPhone 1.0 | **Not yet** | 20 unit tests; the whole app in Chrome and WebKit with simulated camera pictures |
 
 GitHub builds the Android project and runs its unit tests on every change (`.github/workflows/android.yml`). The 1.0 APK was made another way
@@ -34,7 +35,7 @@ GitHub builds the Android project and runs its unit tests on every change (`.git
 
 ## Build the Android app
 
-Needs JDK 17 or later and Android SDK 35.
+Needs JDK 17 or later and Android SDK 36.
 
 ```
 cd source/android/app-source
@@ -42,8 +43,7 @@ cd source/android/app-source
 ./gradlew testDebugUnitTest --tests '*LogicTest' --tests '*BoardFileTest' --tests '*LibraryTest'
 ```
 
-For a release build, put `storeFile`, `storePassword`, `keyAlias` and `keyPassword` into `keystore.properties` in that folder.
-Git ignores that file.
+For a signed release build, see [`docs/signing-a-release.md`](docs/signing-a-release.md). The release key stays with the owner.
 
 ## Not in this repository
 

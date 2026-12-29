@@ -6,6 +6,8 @@
     <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="false"
         android:theme="@style/AppTheme">
+        <!-- Android 16 ignores the portrait setting on tablets and unfolded phones unless this is set. It stops working at target 37. -->
+        <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
         <activity android:name="com.leykin.cardscan.MainActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,6 +38,7 @@
         <activity android:name="com.leykin.cardscan.FanActivity" android:screenOrientation="portrait" />
         <activity android:name="com.leykin.cardscan.HandsActivity" android:screenOrientation="portrait" />
         <activity android:name="com.leykin.cardscan.SettingsActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.leykin.cardscan.LicenseActivity" android:screenOrientation="portrait" />
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_files" />
         </provider>
