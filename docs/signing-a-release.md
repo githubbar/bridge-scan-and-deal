@@ -3,46 +3,36 @@
 The release key stays with the owner. It is never put in this repository, in GitHub's settings or in a chat. GitHub builds the app
 **unsigned**, and the owner signs it on their own computer.
 
-Use the same key that signed the 1.0 APK if you have it. A phone accepts an update only from the same key. Its public fingerprint (SHA-256) is:
+## The release key
+
+Versions from 1.1 on are signed with a key made on 29 December 2026. The key that signed the 1.0 APK was not found.
+The public fingerprint (SHA-256) of the new key is:
 
 ```
-D1:1F:2E:42:C8:77:D4:5E:FB:25:EE:6E:47:03:3D:EC:82:5B:79:BD:D1:A5:A0:DA:84:D8:F7:8F:F2:0A:E7:76
+FINGERPRINT
 ```
 
-## Find the key first
-
-Look on your computer and in your backups for `BridgeScanAndDeal-release-key.zip`, or for a file ending in `.jks`, `.keystore` or `.p12`.
-You also need its password and its alias (the key's name inside the file).
-
-To check that you have the right file on Windows, open PowerShell and run this with your own path. It asks for the password.
+A phone accepts an update only from the same key, so every later version needs this one. To check a key file on Windows, open PowerShell and
+run this with your own path. It asks for the password, and the line that starts with `SHA256:` must match.
 
 ```
 & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v -keystore "C:\path\to\your-key-file"
 ```
 
-It shows the alias, and the line that starts with `SHA256:` must match the fingerprint above. `keytool` comes with Android Studio and with Java,
-so if the path differs on your computer, look for `keytool.exe` in the `bin` folder of either one.
+`keytool` comes with Android Studio and with Java. If the path differs on your computer, look for `keytool.exe` in the `bin` folder of either one.
 
-## If the key can't be found
+**Keep the key safe.** Store a copy of the key file somewhere other than this computer, and the password in a password manager. Don't put
+either one in this repository, in email or in a chat. If this key is lost too, phones can't update again.
 
-Make a new one on the computer, not on the phone. In Android Studio, the wizard below has a **Create new** button. Or in PowerShell:
+## Phones that have 1.0
 
-```
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -keystore "$HOME\Documents\bridge-release-key.jks" -alias bridge -keyalg RSA -keysize 4096 -validity 10000
-```
-
-It asks for a password and a name. The name becomes part of every signed file, so anyone who has the app can read it.
-
-**What a new key means for phones that have 1.0:** they refuse the new version as an update. On each phone:
+They refuse 1.1 as an update, because the key is different. On each phone, once:
 
 1. In the app, use **Save file** or **Share file** for every set of boards you want to keep.
 2. Uninstall the app. This deletes its boards and settings.
-3. Install the new version, then open the saved files in it.
+3. Install 1.1, then open the saved files in it.
 
-This happens once. Later versions signed with the new key update normally. Replace the fingerprint in this file when you change the key.
-
-**Keep the key safe.** Store a copy of the key file somewhere other than this computer, and the password in a password manager. Don't put
-either one in this repository, in email or in a chat.
+Later versions then update normally.
 
 ## Sign with Android Studio (easiest, the same on Windows and Mac)
 
@@ -88,4 +78,4 @@ The SHA-256 digest must match the fingerprint above (it is printed without colon
 ## The first upload to Google Play
 
 Google Play signs the copies it sends to phones. In Play Console, choose to use your own key for this before open testing or
-production. Otherwise Google makes a new key, and phones that have the 1.0 APK can't update from Play.
+production. Otherwise Google makes a new key, and phones that got 1.1 as an APK can't update from Play.
