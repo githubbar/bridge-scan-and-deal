@@ -51,6 +51,10 @@ for left in range(60, -1, -1):  # the shared storage is ready only a while after
     if subprocess.run(["adb", "push", "source/android/samples/sample-boards.pbn", "/sdcard/Download/"], timeout=60).returncode == 0: break
     if not left: sys.exit("the emulator's storage did not start")
     time.sleep(2)
+with open("/tmp/long-suits.pbn", "w") as f:
+    f.write('[Board "1"]\n[Dealer "N"]\n[Vulnerable "None"]\n[Deal "N:AKQJT98765432... .AKQJT98765432.. ..AKQJT98765432. ...AKQJT98765432"]\n\n'
+            '[Board "2"]\n[Dealer "N"]\n[Vulnerable "None"]\n[Deal "N:432.5432.65432.2 AKQJT98...AKQJT9 765.A6.AKQ.87543 .KQJT987.JT987.6"]\n')
+adb("push", "/tmp/long-suits.pbn", "/sdcard/Download/")
 shell("settings put global hide_error_dialogs 1")  # a slow emulator makes other apps look stuck; crashes of this app are found in the log below
 time.sleep(20)
 adb("install", "-r", sys.argv[1]); shell(f"pm grant {PKG} android.permission.CAMERA"); adb("logcat", "-c")
@@ -75,10 +79,6 @@ shell(f"am start -W -S -n {PKG}/com.leykin.cardscan.MainActivity"); tap("^Open a
 tap("^1$"); tap("^Show the hands$"); find("West"); shot("9-hands"); alive()
 
 # Long suits, also with the largest text. HandsFitTest checks that no card is cut off; these pictures are for looking at.
-with open("/tmp/long-suits.pbn", "w") as f:
-    f.write('[Board "1"]\n[Dealer "N"]\n[Vulnerable "None"]\n[Deal "N:AKQJT98765432... .AKQJT98765432.. ..AKQJT98765432. ...AKQJT98765432"]\n\n'
-            '[Board "2"]\n[Dealer "N"]\n[Vulnerable "None"]\n[Deal "N:432.5432.65432.2 AKQJT98...AKQJT9 765.A6.AKQ.87543 .KQJT987.JT987.6"]\n')
-adb("push", "/tmp/long-suits.pbn", "/sdcard/Download/")
 shell(f"am start -W -S -n {PKG}/com.leykin.cardscan.MainActivity"); tap("^Open a board file$"); tap("^long-suits"); find("Board 1")
 for board in "12":
     tap(f"^{board}$"); tap("^Show the hands$"); find("West"); shot(f"10-long-suits-{board}")
