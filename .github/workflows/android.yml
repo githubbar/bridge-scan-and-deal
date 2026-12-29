@@ -28,7 +28,7 @@ jobs:
           java-version: 17
           cache: gradle
       - name: Build the app
-        run: ./gradlew assembleDebug assembleRelease --stacktrace
+        run: ./gradlew assembleDebug assembleRelease
       - name: Unit tests
         run: ./gradlew testDebugUnitTest --tests '*LogicTest' --tests '*BoardFileTest' --tests '*LibraryTest'
       - name: Lint

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.leykin.cardscan"
@@ -12,7 +14,7 @@ android {
         versionName = "1.0"
     }
     // Release key: keep it out of the project. Put storeFile, storePassword, keyAlias and keyPassword into keystore.properties.
-    val key = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f -> java.util.Properties().apply { f.inputStream().use(::load) } }
+    val key = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f -> Properties().apply { f.inputStream().use(::load) } }
     if (key != null) signingConfigs.create("release") {
         storeFile = file(key.getProperty("storeFile")); storePassword = key.getProperty("storePassword")
         keyAlias = key.getProperty("keyAlias"); keyPassword = key.getProperty("keyPassword")
