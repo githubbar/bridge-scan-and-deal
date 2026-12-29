@@ -41,6 +41,9 @@ def tap(text, hold=False, **k):
 def back(): shell("input keyevent 4"); time.sleep(1); alive()
 
 print("page size", shell("getconf PAGE_SIZE").strip(), "Android", shell("getprop ro.build.version.release").strip())
+for _ in range(60):  # the shared storage appears a little after the boot
+    if "yes" in shell("mkdir -p /sdcard/Download && echo yes", check=False): break
+    time.sleep(2)
 adb("push", "source/android/samples/sample-boards.pbn", "/sdcard/Download/sample-boards.pbn")
 adb("install", "-r", sys.argv[1]); shell(f"pm grant {PKG} android.permission.CAMERA"); adb("logcat", "-c")
 shell(f"am start -W -n {PKG}/com.leykin.cardscan.MainActivity")
