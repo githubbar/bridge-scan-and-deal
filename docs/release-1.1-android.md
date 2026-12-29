@@ -1,6 +1,6 @@
 # Bridge Scan and Deal 1.1
 
-Made 29 December 2026 for Google Play. Not yet run on a phone.
+Made 29 December 2026 for Google Play.
 
 ## Installing it over 1.0
 **1.1 can't update 1.0.** It is signed with a new key, because the 1.0 key was not found. On each phone, once:
@@ -18,9 +18,9 @@ Made 29 December 2026 for Google Play. Not yet run on a phone.
 ## What was tested
 - On GitHub: the unit tests, and every main screen of the release build on an Android 16 emulator, with no cards in view.
 - On a PC: the old and new OpenCV gave identical card cut-outs for 60 made-up pictures.
-- On a phone: nothing yet.
+- On a phone: the owner installed the signed APK on 29 December 2026 and reports that it works. Which phone and which features were tried is not recorded.
 
-## To test on the phone
+## Worth trying on each phone
 - Read cards with "Try reading cards", 15 to 20 cm above the phone, with both settings of "Your pack".
 - Deal a pack, scan hands with each camera, and deal a board from a file.
 - Open saved 1.0 boards in 1.1.
