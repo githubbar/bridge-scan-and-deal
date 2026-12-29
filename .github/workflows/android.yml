@@ -36,7 +36,7 @@ jobs:
       - name: Check what Google Play checks
         run: |
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); apk=app/build/outputs/apk/release/app-release-unsigned.apk
-          "$tools/zipalign" -P 16 -f 4 $apk aligned.apk && "$tools/zipalign" -c -P 16 -v 4 aligned.apk | grep -E 'lib/|successful'
+          "$tools/zipalign" -c -P 16 -v 4 $apk | grep -E 'lib/|succesful|successful|FAILED'
           "$tools/aapt2" dump badging $apk | tee badging.txt | grep -E '^package|Sdk|uses-permission|native-code'
           grep -q "targetSdkVersion:'36'" badging.txt
           ! grep '^uses-permission' badging.txt | grep -vE 'android.permission.CAMERA|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
